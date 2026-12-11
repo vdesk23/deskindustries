@@ -30,6 +30,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           category?: string
@@ -73,6 +74,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -105,6 +107,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -133,6 +136,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -163,6 +167,7 @@ export type Database = {
           status: Database["public"]["Enums"]["follia_booking_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_name: string
@@ -219,6 +224,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -267,6 +273,7 @@ export type Database = {
           site_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           category?: string
@@ -317,6 +324,7 @@ export type Database = {
           site_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -366,6 +374,7 @@ export type Database = {
           site_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bookable?: boolean
           created_at?: string
@@ -402,10 +411,10 @@ export type Database = {
       }
       follia_sites: {
         Row: {
-          business_data: Json
+          business_data: NonNullable<Json>
           business_type: Database["public"]["Enums"]["follia_business_type"]
           claimed_at: string | null
-          config: Json
+          config: NonNullable<Json>
           created_at: string
           custom_domain: string | null
           has_full_assistance: boolean
@@ -422,11 +431,12 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
-          business_data?: Json
+          business_data?: NonNullable<Json>
           business_type?: Database["public"]["Enums"]["follia_business_type"]
           claimed_at?: string | null
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
           custom_domain?: string | null
           has_full_assistance?: boolean
@@ -444,10 +454,10 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
-          business_data?: Json
+          business_data?: NonNullable<Json>
           business_type?: Database["public"]["Enums"]["follia_business_type"]
           claimed_at?: string | null
-          config?: Json
+          config?: NonNullable<Json>
           created_at?: string
           custom_domain?: string | null
           has_full_assistance?: boolean
@@ -480,6 +490,7 @@ export type Database = {
           status: Database["public"]["Enums"]["follia_booking_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_name: string
@@ -525,6 +536,7 @@ export type Database = {
           is_staff: boolean
           ticket_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -554,7 +566,7 @@ export type Database = {
       follia_tickets: {
         Row: {
           amount_cents: number | null
-          attachments: Json
+          attachments: NonNullable<Json>
           category: Database["public"]["Enums"]["follia_ticket_category"]
           created_at: string
           customer_email: string | null
@@ -569,9 +581,10 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           category?: Database["public"]["Enums"]["follia_ticket_category"]
           created_at?: string
           customer_email?: string | null
@@ -588,7 +601,7 @@ export type Database = {
         }
         Update: {
           amount_cents?: number | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           category?: Database["public"]["Enums"]["follia_ticket_category"]
           created_at?: string
           customer_email?: string | null
@@ -622,9 +635,10 @@ export type Database = {
           last_name: string
           line: string
           phone: string
-          utm: Json
+          utm: NonNullable<Json>
           variant: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -633,7 +647,7 @@ export type Database = {
           last_name: string
           line: string
           phone: string
-          utm?: Json
+          utm?: NonNullable<Json>
           variant?: string | null
         }
         Update: {
@@ -644,14 +658,14 @@ export type Database = {
           last_name?: string
           line?: string
           phone?: string
-          utm?: Json
+          utm?: NonNullable<Json>
           variant?: string | null
         }
         Relationships: []
       }
       landing_requests: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           contact_id: string
           created_at: string
           id: string
@@ -659,8 +673,9 @@ export type Database = {
           notes: string | null
           preferred_slot: string | null
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           contact_id: string
           created_at?: string
           id?: string
@@ -669,7 +684,7 @@ export type Database = {
           preferred_slot?: string | null
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           contact_id?: string
           created_at?: string
           id?: string
@@ -713,6 +728,7 @@ export type Database = {
           web_needs: string[]
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           business?: string | null
           coaching_focus?: string | null
@@ -774,6 +790,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -808,6 +825,7 @@ export type Database = {
           stripe_subscription_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_total?: number | null
           created_at?: string
@@ -848,6 +866,7 @@ export type Database = {
           stripe_session_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           consumed_at?: string | null
           created_at?: string
@@ -877,6 +896,7 @@ export type Database = {
           title: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           extra_credit_id?: string | null
@@ -920,6 +940,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean | null
           created_at?: string
@@ -962,6 +983,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -985,6 +1007,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
