@@ -27,4 +27,4 @@
 # Caso studio Paola D’Onofrio
 - [x] Scrivere e salvare una bozza privata nel blog con copertina AI nello stile precedente e cinque immagini originali.
 - [x] Verificare salvataggio, stato non pubblicato, immagini e anteprima desktop/mobile; consegnare anche Markdown e copertina nei Files.
-- [x] Chiariti i 66 lead: sono contatti validi e deduplicati, specificato nella bozza.
+- [x] Aggiornati i risultati allo screenshot confermato: 65 contatti, 581,12 € complessivi, ROAS minimo stimato 12,25x; screenshot inserito e copertina allineata.
