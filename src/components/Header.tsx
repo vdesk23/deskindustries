@@ -49,6 +49,10 @@ export function Header() {
           )}
         </div>
 
+        <Link to="/blog" onClick={() => setOpen(false)} className="inline-flex h-9 shrink-0 items-center justify-center rounded-full px-3 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors" activeProps={{ className: "text-amber" }}>
+          Blog
+        </Link>
+
         <div className="flex items-center gap-2 pl-1">
           {user ? (
             <Link to="/account">
