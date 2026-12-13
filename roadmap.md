@@ -28,3 +28,6 @@
 - [x] Scrivere e salvare una bozza privata nel blog con copertina AI nello stile precedente e cinque immagini originali.
 - [x] Verificare salvataggio, stato non pubblicato, immagini e anteprima desktop/mobile; consegnare anche Markdown e copertina nei Files.
 - [x] Aggiornati i risultati allo screenshot confermato: 65 contatti, 581,12 € complessivi, ROAS minimo stimato 12,25x; screenshot inserito e copertina allineata.
+
+# Sicurezza pagamenti selezionata
+- [x] Eliminati metadata arbitrari e ristretto il ritorno dal portale Stripe; 21 test superati, entrambe le funzioni distribuite e solo i due rilievi richiesti segnati risolti.

@@ -1,17 +1,12 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { type StripeEnv, createStripeClient } from "../_shared/stripe.ts";
+import { checkoutMetadata } from "../_shared/payment-input.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
-
-// Metadata keys that the payments-webhook acts on for privileged side-effects.
-// These must NEVER be accepted from untrusted callers — they are stripped from
-// user-supplied metadata and re-attached server-side only after ownership has
-// been verified against the authenticated user.
-const SENSITIVE_METADATA_KEYS = new Set(["folliaSiteId", "folliaTicketId", "folliaPlan", "userId"]);
 
 const supabaseAdmin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -61,13 +56,10 @@ serve(async (req) => {
       if (user) authedUserId = user.id;
     }
 
-    // Strip sensitive keys from caller-supplied metadata; re-derive them
-    // server-side from the authenticated user's verified ownership.
-    const safeMetadata: Record<string, string> = {};
-    for (const [k, v] of Object.entries(rawMetadata)) {
-      if (SENSITIVE_METADATA_KEYS.has(k)) continue;
-      if (typeof v === "string" && v.length <= 500) safeMetadata[k] = v;
-    }
+    // No caller-supplied metadata is forwarded. Only verified fields are built below.
+    let verifiedSiteId: string | null = null;
+    let verifiedPlan: string | null = null;
+    let verifiedTicketId: string | null = null;
 
     const requestedSiteId = typeof rawMetadata.folliaSiteId === "string" ? rawMetadata.folliaSiteId : null;
     const requestedPlan = typeof rawMetadata.folliaPlan === "string" ? rawMetadata.folliaPlan : null;
@@ -92,9 +84,9 @@ serve(async (req) => {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      safeMetadata.folliaSiteId = requestedSiteId;
+      verifiedSiteId = site.id;
       if (requestedPlan === "basic" || requestedPlan === "with_setup") {
-        safeMetadata.folliaPlan = requestedPlan;
+        verifiedPlan = requestedPlan;
       }
     }
 
@@ -110,11 +102,11 @@ serve(async (req) => {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      safeMetadata.folliaTicketId = requestedTicketId;
+      verifiedTicketId = ticket.id;
     }
 
     // userId metadata is only attached when verified against the auth token.
-    if (authedUserId) safeMetadata.userId = authedUserId;
+    const safeMetadata = checkoutMetadata(authedUserId, verifiedSiteId, verifiedTicketId, verifiedPlan);
 
     const env = (environment || "sandbox") as StripeEnv;
     const stripe = createStripeClient(env);

@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { type StripeEnv, createStripeClient } from "../_shared/stripe.ts";
+import { isAllowedPortalReturnUrl } from "../_shared/payment-input.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -11,18 +12,6 @@ const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
 );
-
-const ALLOWED_RETURN_HOSTS = new Set([
-  "deskindustries.com", "www.deskindustries.com", "deskinc.app", "www.deskinc.app",
-  "deskindustries.lovable.app", "localhost",
-]);
-function isAllowedReturnUrl(u: unknown): u is string {
-  if (typeof u !== "string") return false;
-  try {
-    const url = new URL(u.replace("{CHECKOUT_SESSION_ID}", "x"));
-    return ALLOWED_RETURN_HOSTS.has(url.hostname) || url.hostname.endsWith(".lovable.app");
-  } catch { return false; }
-}
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -67,7 +56,9 @@ serve(async (req) => {
     const stripe = createStripeClient(env);
     const portal = await stripe.billingPortal.sessions.create({
       customer: sub.stripe_customer_id,
-      ...(isAllowedReturnUrl(returnUrl) && { return_url: returnUrl }),
+      return_url: isAllowedPortalReturnUrl(returnUrl)
+        ? returnUrl
+        : "https://www.deskindustries.com/account",
     });
 
     return new Response(JSON.stringify({ url: portal.url }), {
