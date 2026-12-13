@@ -23,3 +23,8 @@
 - [x] Costruire splitter, variante lunga indicizzata e variante corta noindex per il freebie ECOM – Breakdown.
 - [x] Attivare la linea nel menu Servizi e nella sitemap, con modulo lead e tracciamento esistenti.
 - [x] Verificare desktop/mobile, invio modulo completo e build; report + call confermati, dati di prova eliminati.
+
+# Caso studio Paola D’Onofrio
+- [x] Scrivere e salvare una bozza privata nel blog con copertina AI nello stile precedente e cinque immagini originali.
+- [x] Verificare salvataggio, stato non pubblicato, immagini e anteprima desktop/mobile; consegnare anche Markdown e copertina nei Files.
+- [ ] Chiarire i 66 lead dichiarati rispetto ai 68 del CSV prima dell’approvazione alla pubblicazione.

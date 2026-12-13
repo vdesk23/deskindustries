@@ -4,3 +4,4 @@
 - Keep portfolio recipient-change detection in the shared intake module and enqueue a new recipient-specific message on email correction; never rewrite previously sent messages.
 - The header "Accedi" button (signed-out state) links to https://project.deskinc.app (Desk PM app); the on-site /auth route stays for signup and email links only.- Service landings live under `/servizi/<line>` (splitter index) with `/a` long-form (indexed, in the Services menu) and `/b` short-form (noindex, off-menu); line list in `src/lib/landing-lines.ts`, shared `LandingForm` posts to `/api/public/landing-submit` (server-only tables, no public RLS).
 - Third-party trackers (Meta Pixel) load only via `src/lib/meta-pixel.ts` after `canTrack("advertising")` from `src/lib/consent.ts`; never send PII to Meta.
+- Store editorial drafts in `blog_posts` with `published=false` and media in CDN asset pointers; this keeps revisions in the existing admin workflow without exposing unapproved articles.
