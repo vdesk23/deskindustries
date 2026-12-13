@@ -27,4 +27,4 @@
 # Caso studio Paola D’Onofrio
 - [x] Scrivere e salvare una bozza privata nel blog con copertina AI nello stile precedente e cinque immagini originali.
 - [x] Verificare salvataggio, stato non pubblicato, immagini e anteprima desktop/mobile; consegnare anche Markdown e copertina nei Files.
-- [ ] Chiarire i 66 lead dichiarati rispetto ai 68 del CSV prima dell’approvazione alla pubblicazione.
+- [x] Chiariti i 66 lead: sono contatti validi e deduplicati, specificato nella bozza.
