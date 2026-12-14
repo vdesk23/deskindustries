@@ -127,31 +127,9 @@ export const Route = createFileRoute("/api/public/lead-submit")({
 
         const supabase: any = createClient(supabaseUrl, supabaseServiceKey);
 
-        // Optional: create user account
-        let userId: string | null = null;
-        let accountCreated = false;
-        if (data.createAccount && data.password) {
-          const { data: created, error: createErr } = await supabase.auth.admin.createUser({
-            email: data.email,
-            password: data.password,
-            email_confirm: false,
-            user_metadata: { full_name: data.fullName ?? data.name },
-          });
-          if (createErr) {
-            // If user exists, that's OK — we still proceed with the lead
-            const msg = createErr.message?.toLowerCase() ?? "";
-            if (!msg.includes("already") && !msg.includes("exist") && !msg.includes("registered")) {
-              console.error("Failed to create user", createErr);
-              return Response.json(
-                { error: "Impossibile creare l'account: " + createErr.message },
-                { status: 400 },
-              );
-            }
-          } else {
-            userId = created?.user?.id ?? null;
-            accountCreated = true;
-          }
-        }
+        // Public callers cannot create accounts; sign-up happens on the auth page.
+        const userId: string | null = null;
+        const accountCreated = false;
 
         // Insert lead
         const { data: leadRow, error: leadErr } = await supabase
@@ -216,20 +194,10 @@ export const Route = createFileRoute("/api/public/lead-submit")({
           templateData,
           `lead-admin-${leadId}`,
         );
-        const confirmRes = await enqueueTemplate(
-          supabase,
-          "lead-request-confirmation",
-          data.email,
-          {
-            name: data.name,
-            selectedServices: data.selectedServices,
-            accountCreated,
-          },
-          `lead-confirm-${leadId}`,
-        );
+        // No confirmation email to the caller-supplied address: it is unverified.
+        const confirmRes = { ok: false };
 
         if (!adminRes.ok) console.error("Admin email enqueue failed", adminRes);
-        if (!confirmRes.ok) console.error("Confirmation email enqueue failed", confirmRes);
 
         // Sync to CONSUS: client record + user + draft opportunity. Never blocks the lead.
         let consusSynced = false;

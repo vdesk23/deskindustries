@@ -142,7 +142,10 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
   if (folliaSiteId && !hasSubscriptionPrice) {
     console.error("Site activation refused: session did not include the Foll.IA subscription price", session.id);
   }
-  if (folliaSiteId && hasSubscriptionPrice) {
+  if (folliaSiteId && hasSubscriptionPrice && env !== "live") {
+    console.error("Site activation refused: test payments cannot activate sites", session.id);
+  }
+  if (folliaSiteId && hasSubscriptionPrice && env === "live") {
     const newStatus = hasSetupFee ? "in_review" : "live";
     const planValue = hasSetupFee ? "with_setup_297" : "basic_19";
     const { error: siteErr } = await supabase
@@ -163,7 +166,7 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
   if (folliaTicketId && !purchasedKeys.has("follia_ticket_50")) {
     console.error("Ticket payment refused: session did not include the ticket price", session.id);
   }
-  if (folliaTicketId && purchasedKeys.has("follia_ticket_50")) {
+  if (folliaTicketId && purchasedKeys.has("follia_ticket_50") && env === "live") {
     const { data: t } = await supabase
       .from("follia_tickets")
       .update({
