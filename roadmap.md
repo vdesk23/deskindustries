@@ -31,3 +31,8 @@
 
 # Sicurezza pagamenti selezionata
 - [x] Eliminati metadata arbitrari e ristretto il ritorno dal portale Stripe; 21 test superati, entrambe le funzioni distribuite e solo i due rilievi richiesti segnati risolti.
+
+# Caso studio Paka Safaris
+- [x] Leggere la scheda Google Docs e salvare una bozza privata SEO/GEO con copertina e immagini utilizzabili.
+- [x] Verificare salvataggio, stato non pubblicato e anteprima desktop/mobile con immagini caricate.
+- [ ] Sostituire i confronti visivi con screenshot puliti di homepage e lodge: in attesa delle immagini richieste a Valerio.
