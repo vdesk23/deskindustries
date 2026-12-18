@@ -35,4 +35,4 @@
 # Caso studio Paka Safaris
 - [x] Leggere la scheda Google Docs e salvare una bozza privata SEO/GEO con copertina e immagini utilizzabili.
 - [x] Verificare salvataggio, stato non pubblicato e anteprima desktop/mobile con immagini caricate.
-- [ ] Sostituire i confronti visivi con screenshot puliti di homepage e lodge: in attesa delle immagini richieste a Valerio.
+- [x] Inseriti i quattro screenshot puliti di homepage e Tawi Lodge, prima e dopo; verificati salvataggio e anteprima desktop/mobile. La schermata della landing è stata esclusa perché contiene ancora il pannello privacy.
