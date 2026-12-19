@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkoutMetadata, isAllowedPortalReturnUrl } from "./payment-input";
+import { checkoutEmail, checkoutMetadata, isAllowedPortalReturnUrl, paymentOwnerId } from "./payment-input";
 
 describe("checkout metadata", () => {
   it("has no caller-controlled metadata map or anonymous metadata", () => {
@@ -39,5 +39,23 @@ describe("portal return destinations", () => {
     "//www.deskindustries.com/account", null, {},
   ])("rejects unapproved destinations: %s", (url) => {
     expect(isAllowedPortalReturnUrl(url)).toBe(false);
+  });
+});
+
+describe("payment ownership", () => {
+  const uid = "3f2b8c1e-9d4a-4b6f-8a1c-2e5d7f9b0a11";
+  it("takes the owner only from verified payment metadata", () => {
+    expect(paymentOwnerId({ userId: uid })).toBe(uid);
+  });
+  it("leaves a payment without verified metadata unassigned", () => {
+    expect(paymentOwnerId(null)).toBeNull();
+    expect(paymentOwnerId({})).toBeNull();
+    expect(paymentOwnerId({ userId: "victim@example.com" })).toBeNull();
+    expect(paymentOwnerId({ customer_email: "victim@example.com" })).toBeNull();
+  });
+  it("uses the signed-in buyer's own email over a requested one", () => {
+    expect(checkoutEmail("me@example.com", "victim@example.com")).toBe("me@example.com");
+    expect(checkoutEmail(null, "guest@example.com")).toBe("guest@example.com");
+    expect(checkoutEmail(null, "not-an-email")).toBeNull();
   });
 });

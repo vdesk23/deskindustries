@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { type StripeEnv, createStripeClient, verifyWebhook } from "../_shared/stripe.ts";
+import { paymentOwnerId } from "../_shared/payment-input.ts";
 
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -59,15 +60,16 @@ async function handleCheckoutCompleted(session: any, env: StripeEnv) {
     return;
   }
 
-  // Look up user by email if exists
+  // Used only to decide whether to send the welcome email; never for ownership.
   const { data: existingUser } = await supabase
     .from("profiles")
     .select("user_id")
     .eq("email", email)
     .maybeSingle();
 
-  const metadataUserId = session.metadata?.userId || null;
-  const resolvedUserId = existingUser?.user_id || metadataUserId || null;
+  // The owner is the signed-in account verified at checkout, never the
+  // account that happens to share the email typed at checkout.
+  const resolvedUserId = paymentOwnerId(session.metadata);
 
   // Get product/price info
   const stripe = createStripeClient(env);
@@ -243,11 +245,9 @@ async function handleSubscriptionUpsert(subscription: any, env: StripeEnv) {
     return;
   }
 
-  const { data: existingUser } = await supabase
-    .from("profiles")
-    .select("user_id")
-    .eq("email", email)
-    .maybeSingle();
+  // Owner comes from the metadata set at checkout for a verified signed-in
+  // buyer. Without it the existing owner (if any) is left untouched.
+  const ownerId = paymentOwnerId(subscription.metadata);
 
   const item = subscription.items?.data?.[0];
   const priceId = item?.price?.lookup_key || item?.price?.metadata?.lovable_external_id || item?.price?.id;
@@ -257,7 +257,7 @@ async function handleSubscriptionUpsert(subscription: any, env: StripeEnv) {
 
   await supabase.from("subscriptions").upsert(
     {
-      user_id: existingUser?.user_id || null,
+      ...(ownerId && { user_id: ownerId }),
       customer_email: email,
       stripe_subscription_id: subscription.id,
       stripe_customer_id: subscription.customer,

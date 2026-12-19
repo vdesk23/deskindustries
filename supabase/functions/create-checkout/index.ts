@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { type StripeEnv, createStripeClient } from "../_shared/stripe.ts";
-import { checkoutMetadata } from "../_shared/payment-input.ts";
+import { checkoutEmail, checkoutMetadata } from "../_shared/payment-input.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -50,10 +50,11 @@ serve(async (req) => {
     // Anonymous callers are permitted only for flows that do NOT touch
     // sensitive metadata keys.
     let authedUserId: string | null = null;
+    let authedEmail: string | null = null;
     const authHeader = req.headers.get("authorization")?.replace("Bearer ", "").trim();
     if (authHeader) {
       const { data: { user } } = await supabaseAdmin.auth.getUser(authHeader);
-      if (user) authedUserId = user.id;
+      if (user) { authedUserId = user.id; authedEmail = user.email ?? null; }
     }
 
     // No caller-supplied metadata is forwarded. Only verified fields are built below.
@@ -108,6 +109,8 @@ serve(async (req) => {
     // userId metadata is only attached when verified against the auth token.
     const safeMetadata = checkoutMetadata(authedUserId, verifiedSiteId, verifiedTicketId, verifiedPlan);
 
+    const sessionEmail = checkoutEmail(authedEmail, customerEmail);
+
     const env = (environment || "sandbox") as StripeEnv;
     const stripe = createStripeClient(env);
 
@@ -140,7 +143,7 @@ serve(async (req) => {
       mode: isRecurring ? "subscription" : "payment",
       ui_mode: "embedded",
       return_url: safeReturnUrl(returnUrl),
-      ...(customerEmail && { customer_email: customerEmail }),
+      ...(sessionEmail && { customer_email: sessionEmail }),
       ...(Object.keys(safeMetadata).length > 0 && { metadata: safeMetadata }),
       ...(isRecurring && Object.keys(safeMetadata).length > 0 && {
         subscription_data: { metadata: safeMetadata },

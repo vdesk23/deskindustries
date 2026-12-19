@@ -32,3 +32,19 @@ export function isAllowedPortalReturnUrl(value: unknown): value is string {
     return false;
   }
 }
+
+// The account that owns a payment is the one verified at checkout and stored
+// in the payment metadata. An email typed at checkout never selects an account.
+export function paymentOwnerId(metadata: unknown): string | null {
+  if (!metadata || typeof metadata !== "object") return null;
+  const id = (metadata as Record<string, unknown>)["userId"];
+  return typeof id === "string" &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) ? id : null;
+}
+
+// A signed-in buyer always pays with their own account email.
+export function checkoutEmail(verifiedEmail: string | null | undefined, requested: unknown): string | null {
+  if (verifiedEmail) return verifiedEmail;
+  return typeof requested === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requested) && requested.length <= 254
+    ? requested : null;
+}
